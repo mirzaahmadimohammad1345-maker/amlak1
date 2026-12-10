@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #0f172a;
+  --color-navy-deep: #0a1120;
+  --color-ivory: #f8f7f4;
+  --color-champagne: #b89d7e;
+  --color-champagne-soft: #d8c6ac;
+  --color-ink: #1a1a1a;
+  --color-body: #5a6270;
+  --color-mist: #edf1f6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: #b89d7e;
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b89d7e;
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .label-xs {
+    @apply text-[10px] font-semibold uppercase tracking-[0.26em] text-champagne;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .anim-fade-up {
+    animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .anim-hero-image {
+    animation: heroSettle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .anim-fade {
+    animation: fadeIn 1.1s ease-out both;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .label-xs {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 14, 28, 0.82) 0%,
+      rgba(8, 14, 28, 0.46) 38%,
+      rgba(8, 14, 28, 0.22) 62%,
+      rgba(8, 14, 28, 0.62) 100%
+    );
+  }
+
+  .card-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 17, 32, 0) 42%,
+      rgba(10, 17, 32, 0.42) 66%,
+      rgba(10, 17, 32, 0.9) 100%
+    );
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroSettle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .anim-fade-up,
+  .anim-fade,
+  .anim-hero-image,
+  .anim-fade {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

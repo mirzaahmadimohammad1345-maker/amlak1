@@ -7,26 +7,26 @@ export default function WhySection() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>
-            <p className="label-xs">Why Horizon</p>
+            <p className="label-xs">چرا افق</p>
             <h2
               id="why-title"
-              className="mt-4 font-display text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] sm:text-[2.4rem] lg:text-[2.85rem]"
+              className="mt-4 font-display text-[1.9rem] leading-[1.3] font-bold sm:text-[2.3rem] lg:text-[2.7rem]"
             >
-              A standard of trust,
-              <br className="hidden sm:block" /> built over eighteen years
+              استانداردی از اعتماد،
+              <br className="hidden sm:block" /> ساخته‌شده در هجده سال
             </h2>
-            <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-white/60">
-              We are a small house by design. Fewer clients, deeper advice, and a portfolio that
-              is deliberately hard to get into.
+            <p className="mt-5 max-w-md text-[15px] leading-[1.9] text-white/60">
+              ما به‌عمد خانه‌ای کوچک هستیم. مشتری کمتر، مشاورهٔ عمیق‌تر و مجموعه‌ای که ورود به آن
+              عمداً دشوار است.
             </p>
           </Reveal>
 
           <Reveal delay={120} className="grid grid-cols-2 gap-x-8 gap-y-9 sm:gap-x-12">
             {stats.map((stat) => (
               <div key={stat.label} className="border-t border-white/15 pt-5">
-                <p className="font-display text-[2rem] leading-none font-bold tracking-tight sm:text-[2.5rem]">
+                <p className="font-display text-[1.8rem] leading-none font-bold sm:text-[2.2rem]">
                   {stat.value}
-                  <span className="ml-1 align-super text-sm font-medium text-champagne">
+                  <span className="ms-1 align-super text-sm font-medium text-champagne">
                     {stat.suffix}
                   </span>
                 </p>

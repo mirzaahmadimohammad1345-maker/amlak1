@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { brand, navigation, socials } from "../../data/site";
 import { services } from "../../data/services";
 import Logo from "./Logo";
-import { ArrowRight, Check, Instagram, LinkedIn, Mail, MapPin, Phone, Pinterest } from "../ui/icons";
+import { ArrowLeft, Check, Instagram, LinkedIn, Mail, MapPin, Phone, Pinterest } from "../ui/icons";
 
 const socialIcons = {
   Instagram,
@@ -54,10 +54,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer">
-            <h2 className="text-[11px] font-semibold tracking-[0.24em] text-champagne uppercase">
-              Explore
-            </h2>
+          <nav aria-label="پابرگ">
+            <h2 className="text-[11px] font-semibold text-champagne">کاوش</h2>
             <ul className="mt-5 space-y-3">
               {navigation.map((item) => (
                 <li key={item.to}>
@@ -73,9 +71,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-[11px] font-semibold tracking-[0.24em] text-champagne uppercase">
-              Services
-            </h2>
+            <h2 className="text-[11px] font-semibold text-champagne">خدمات</h2>
             <ul className="mt-5 space-y-3">
               {services.slice(0, 5).map((service) => (
                 <li key={service.title}>
@@ -91,9 +87,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[11px] font-semibold tracking-[0.24em] text-champagne uppercase">
-              Contact
-            </h2>
+            <h2 className="text-[11px] font-semibold text-champagne">تماس</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/60">
               <li>
                 <a
@@ -120,11 +114,8 @@ export default function Footer() {
             </ul>
 
             <form onSubmit={handleSubmit} className="mt-6" noValidate>
-              <label
-                htmlFor="footer-email"
-                className="text-[11px] font-semibold tracking-[0.24em] text-white/40 uppercase"
-              >
-                Newsletter
+              <label htmlFor="footer-email" className="text-[11px] font-semibold text-white/40">
+                خبرنامه
               </label>
               <div className="mt-3 flex items-center gap-2 border-b border-white/20 pb-2 focus-within:border-champagne">
                 <input
@@ -135,28 +126,28 @@ export default function Footer() {
                     setEmail(event.target.value);
                     setStatus("idle");
                   }}
-                  placeholder="Your email address"
+                  placeholder="نشانی ایمیل شما"
                   aria-invalid={status === "error"}
                   aria-describedby={status === "error" ? "footer-email-error" : undefined}
                   className="w-full bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  aria-label="Subscribe to the newsletter"
-                  className="text-champagne transition-transform hover:translate-x-0.5"
+                  aria-label="عضویت در خبرنامه"
+                  className="text-champagne transition-transform hover:-translate-x-0.5"
                 >
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowLeft className="h-4 w-4" />
                 </button>
               </div>
               <div className="mt-2 min-h-5 text-[11px]">
                 {status === "error" && (
                   <p id="footer-email-error" className="text-champagne-soft">
-                    Please enter a valid email address.
+                    لطفاً یک نشانی ایمیل معتبر وارد کنید.
                   </p>
                 )}
                 {status === "done" && (
                   <p className="flex items-center gap-1.5 text-white/60">
-                    <Check className="h-3 w-3 text-champagne" /> You're on the list.
+                    <Check className="h-3 w-3 text-champagne" /> در فهرست ما هستید.
                   </p>
                 )}
               </div>
@@ -164,9 +155,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] tracking-wide text-white/35 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Horizon Properties. All rights reserved.</p>
-          <p className="tracking-[0.16em] uppercase">{brand.hours}</p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear().toLocaleString("fa-IR", { useGrouping: false })} املاک افق. تمام حقوق محفوظ است.</p>
+          <p>{brand.hours}</p>
         </div>
       </div>
     </footer>

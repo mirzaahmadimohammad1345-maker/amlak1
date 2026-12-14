@@ -1,6 +1,6 @@
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
-import { ArrowRight, Key } from "../ui/icons";
+import { ArrowLeft, Key } from "../ui/icons";
 
 export default function CtaBand() {
   return (
@@ -13,17 +13,17 @@ export default function CtaBand() {
           <div className="flex-1">
             <h2
               id="cta-title"
-              className="font-display text-[1.15rem] font-bold tracking-[-0.01em] text-navy sm:text-[1.4rem]"
+              className="font-display text-[1.15rem] font-bold text-navy sm:text-[1.4rem]"
             >
-              Ready to Find Your Perfect Property?
+              آماده‌اید ملک مناسب خود را پیدا کنید؟
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-body">
-              Let our experts guide you to the right home or investment.
+              بگذارید متخصصان ما شما را به خانه یا سرمایه‌گذاری درست برسانند.
             </p>
           </div>
           <Button to="/contact" size="lg" className="shrink-0 self-start md:self-auto">
-            Get in Touch
-            <ArrowRight className="h-4 w-4" />
+            تماس بگیرید
+            <ArrowLeft className="h-4 w-4" />
           </Button>
         </Reveal>
       </div>

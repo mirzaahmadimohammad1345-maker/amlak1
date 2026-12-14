@@ -27,7 +27,10 @@ export function useDragScroll(ref) {
       if (!active) return;
       const delta = event.clientX - startX;
       if (Math.abs(delta) > 4) moved = true;
-      if (moved) el.scrollLeft = startScroll - delta;
+      if (!moved) return;
+      // In RTL containers scrollLeft runs negative, so the drag direction flips.
+      const sign = getComputedStyle(el).direction === "rtl" ? 1 : -1;
+      el.scrollLeft = startScroll + sign * delta;
     };
 
     const onPointerUp = () => {

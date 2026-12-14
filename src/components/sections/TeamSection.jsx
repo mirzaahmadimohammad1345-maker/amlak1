@@ -3,7 +3,7 @@ import { team } from "../../data/team";
 import { image } from "../../lib/images";
 import Reveal from "../ui/Reveal";
 import Button from "../ui/Button";
-import { ArrowRight, LinkedIn, Mail } from "../ui/icons";
+import { ArrowLeft, LinkedIn, Mail } from "../ui/icons";
 
 export default function TeamSection() {
   return (
@@ -11,18 +11,18 @@ export default function TeamSection() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="label-xs">Our Team</p>
+            <p className="label-xs">تیم ما</p>
             <h2
               id="team-title"
-              className="mt-4 font-display text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-navy sm:text-[2.4rem] lg:text-[2.75rem]"
+              className="mt-4 font-display text-[1.9rem] leading-[1.3] font-bold text-navy sm:text-[2.3rem] lg:text-[2.6rem]"
             >
-              The people behind
-              <br className="hidden sm:block" /> the portfolio
+              افراد پشت
+              <br className="hidden sm:block" /> این مجموعه
             </h2>
           </div>
           <Button to="/team" variant="ghost" className="self-start px-0 sm:self-auto">
-            Meet the team
-            <ArrowRight className="h-4 w-4" />
+            دیدن تیم
+            <ArrowLeft className="h-4 w-4" />
           </Button>
         </Reveal>
 
@@ -33,7 +33,7 @@ export default function TeamSection() {
                 <div className="overflow-hidden rounded-xl bg-ivory">
                   <img
                     src={image(member.photo, 700)}
-                    alt={`Portrait of ${member.name}, ${member.role}`}
+                    alt={`پرترهٔ ${member.name}، ${member.role}`}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
@@ -44,12 +44,12 @@ export default function TeamSection() {
                     <h3 className="font-display text-[15px] font-semibold text-navy">
                       {member.name}
                     </h3>
-                    <p className="mt-1 text-[12px] tracking-[0.02em] text-body">{member.role}</p>
+                    <p className="mt-1 text-[12px] text-body">{member.role}</p>
                   </div>
                   <div className="flex items-center gap-1.5 pt-0.5 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
                     <a
                       href={`mailto:${member.email}`}
-                      aria-label={`Email ${member.name}`}
+                      aria-label={`ایمیل به ${member.name}`}
                       className="flex h-7 w-7 items-center justify-center rounded-full text-navy/45 transition-colors hover:bg-ivory hover:text-navy"
                     >
                       <Mail className="h-3.5 w-3.5" />
@@ -58,7 +58,7 @@ export default function TeamSection() {
                       href={member.linkedin}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`${member.name} on LinkedIn`}
+                      aria-label={`${member.name} در لینکدین`}
                       className="flex h-7 w-7 items-center justify-center rounded-full text-navy/45 transition-colors hover:bg-ivory hover:text-navy"
                     >
                       <LinkedIn className="h-3.5 w-3.5" />

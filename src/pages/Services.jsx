@@ -2,32 +2,32 @@ import { Link } from "react-router-dom";
 import CtaBand from "../components/sections/CtaBand";
 import Reveal from "../components/ui/Reveal";
 import { services } from "../data/services";
-import { ArrowUpRight } from "../components/ui/icons";
+import { ArrowUpLeft } from "../components/ui/icons";
 
 const process = [
   {
-    step: "01",
-    title: "Consultation",
+    step: "۰۱",
+    title: "گفت‌وگو",
     description:
-      "A conversation about what you need — a home, a yield, a timeline — before we show you anything.",
+      "یک گفت‌وگو دربارهٔ آنچه لازم دارید — خانه، بازده، زمان‌بندی — پیش از آنکه چیزی نشان دهیم.",
   },
   {
-    step: "02",
-    title: "Search & curation",
+    step: "۰۲",
+    title: "جست‌وجو و گزینش",
     description:
-      "A short list of five to eight properties, each visited and vetted by your advisor before you see it.",
+      "فهرستی کوتاه از پنج تا هشت ملک که مشاورتان پیش از دیدن شما هر کدام را بازدید و بررسی کرده است.",
   },
   {
-    step: "03",
-    title: "Negotiation",
+    step: "۰۳",
+    title: "مذاکره",
     description:
-      "Comparable evidence, a clear position and a strategy for terms, timing and contingencies.",
+      "شواهد مقایسه‌ای، موضعی روشن و راهبردی برای شرایط، زمان‌بندی و شروط معامله.",
   },
   {
-    step: "04",
-    title: "Closing",
+    step: "۰۴",
+    title: "بستن معامله",
     description:
-      "We coordinate surveys, inspections, legal and finance through to the handover of keys.",
+      "کارشناسی، بازرسی، امور حقوقی و مالی را تا تحویل کلیدها هماهنگ می‌کنیم.",
   },
 ];
 
@@ -36,18 +36,18 @@ export default function Services() {
     <>
       <section className="bg-ivory pt-28 pb-12 sm:pt-32 sm:pb-14">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-          <p className="label-xs">Services</p>
-          <h1 className="mt-4 max-w-3xl font-display text-[2.1rem] leading-[1.08] font-bold tracking-[-0.025em] text-navy sm:text-[3rem] lg:text-[3.4rem]">
-            Expertise across the whole journey.
+          <p className="label-xs">خدمات</p>
+          <h1 className="mt-4 max-w-3xl font-display text-[2rem] leading-[1.3] font-bold text-navy sm:text-[2.8rem] lg:text-[3.1rem]">
+            تخصص در تمام مسیر.
           </h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-[1.8] text-body">
-            Buying, selling, investing or relocating — one senior team stays with you from the
-            first conversation to the final signature.
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.9] text-body">
+            خرید، فروش، سرمایه‌گذاری یا جابه‌جایی — یک تیم ارشد از نخستین گفت‌وگو تا آخرین امضا
+            همراه شما می‌ماند.
           </p>
         </div>
       </section>
 
-      <section aria-label="Services list" className="bg-white py-14 sm:py-16 lg:py-20">
+      <section aria-label="فهرست خدمات" className="bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {services.map((service, index) => (
@@ -58,10 +58,10 @@ export default function Services() {
                 >
                   <div>
                     <div className="flex items-start justify-between">
-                      <span className="text-[10.5px] font-semibold tracking-[0.18em] text-champagne">
+                      <span className="text-[10.5px] font-semibold text-champagne">
                         {service.index}
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-navy/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-navy" />
+                      <ArrowUpLeft className="h-4 w-4 text-navy/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 group-hover:text-navy" />
                     </div>
                     <h2 className="mt-6 font-display text-[1.05rem] font-semibold text-navy">
                       {service.title}
@@ -70,8 +70,8 @@ export default function Services() {
                       {service.description}
                     </p>
                   </div>
-                  <span className="mt-6 text-[11px] font-medium tracking-[0.14em] text-navy/40 uppercase transition-colors group-hover:text-navy">
-                    Enquire
+                  <span className="mt-6 text-[11px] font-medium text-navy/40 transition-colors group-hover:text-navy">
+                    درخواست مشاوره
                   </span>
                 </Link>
               </Reveal>
@@ -83,12 +83,12 @@ export default function Services() {
       <section aria-labelledby="process-title" className="bg-ivory py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <Reveal>
-            <p className="label-xs">How it works</p>
+            <p className="label-xs">چطور کار می‌کند</p>
             <h2
               id="process-title"
-              className="mt-4 font-display text-[1.8rem] font-bold tracking-[-0.02em] text-navy sm:text-[2.2rem]"
+              className="mt-4 font-display text-[1.7rem] font-bold text-navy sm:text-[2.1rem]"
             >
-              Four steps, no surprises
+              چهار قدم، بدون غافلگیری
             </h2>
           </Reveal>
 
@@ -96,9 +96,7 @@ export default function Services() {
             {process.map((item, index) => (
               <Reveal key={item.step} as="li" delay={index * 60}>
                 <div className="border-t border-navy/15 pt-5">
-                  <span className="text-[10.5px] font-semibold tracking-[0.18em] text-champagne">
-                    {item.step}
-                  </span>
+                  <span className="text-[10.5px] font-semibold text-champagne">{item.step}</span>
                   <h3 className="mt-3 font-display text-[15px] font-semibold text-navy">
                     {item.title}
                   </h3>

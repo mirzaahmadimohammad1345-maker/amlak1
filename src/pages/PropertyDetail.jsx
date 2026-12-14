@@ -10,6 +10,7 @@ import { formatPrice, getProperty, similarProperties } from "../data/properties"
 import { team } from "../data/team";
 import { brand } from "../data/site";
 import { image } from "../lib/images";
+import { faDigits, faNumber } from "../lib/numbers";
 import {
   Bath,
   Bed,
@@ -31,15 +32,15 @@ export default function PropertyDetail() {
   if (!property) {
     return (
       <section className="mx-auto max-w-xl px-5 pt-32 pb-24 text-center">
-        <p className="label-xs">Not found</p>
+        <p className="label-xs">پیدا نشد</p>
         <h1 className="mt-4 font-display text-3xl font-bold text-navy">
-          This residence is no longer listed
+          این اقامتگاه دیگر در فهرست نیست
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-body">
-          It may have been sold or withdrawn. Browse the current portfolio for available homes.
+          ممکن است فروخته یا از فهرست خارج شده باشد. مجموعهٔ فعلی را برای خانه‌های موجود ببینید.
         </p>
         <Button to="/properties" className="mt-7">
-          View properties
+          دیدن املاک
         </Button>
       </section>
     );
@@ -50,28 +51,28 @@ export default function PropertyDetail() {
   const similar = similarProperties(property.slug, 3);
 
   const specs = [
-    { icon: Bed, value: property.beds, label: "Bedrooms" },
-    { icon: Bath, value: property.baths, label: "Bathrooms" },
-    { icon: Ruler, value: `${property.sqft.toLocaleString()} sq ft`, label: "Interior" },
-    { icon: MapPin, value: property.lot, label: "Land" },
-    { icon: Calendar, value: property.year, label: "Built" },
-    { icon: Ruler, value: property.type, label: "Type" },
+    { icon: Bed, value: faDigits(property.beds), label: "اتاق خواب" },
+    { icon: Bath, value: faDigits(property.baths), label: "سرویس بهداشتی" },
+    { icon: Ruler, value: `${faNumber(property.sqft)} فوت مربع`, label: "زیربنا" },
+    { icon: MapPin, value: property.lot, label: "زمین" },
+    { icon: Calendar, value: faDigits(property.year), label: "سال ساخت" },
+    { icon: Ruler, value: property.type, label: "نوع" },
   ];
 
   return (
     <div className="pb-24 lg:pb-0">
       <div className="mx-auto max-w-[1320px] px-5 pt-24 sm:px-8 sm:pt-28">
-        <nav aria-label="Breadcrumb">
+        <nav aria-label="مسیر صفحه">
           <ol className="flex flex-wrap items-center gap-2 text-[11.5px] text-navy/45">
             <li>
               <Link to="/" className="transition-colors hover:text-navy">
-                Home
+                خانه
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
               <Link to="/properties" className="transition-colors hover:text-navy">
-                Properties
+                املاک
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -84,19 +85,19 @@ export default function PropertyDetail() {
         <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="label-xs">
-              {property.type} · {property.year}
+              {property.type} · {faDigits(property.year)}
             </p>
-            <h1 className="mt-3 max-w-2xl font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.025em] text-navy sm:text-[2.6rem]">
+            <h1 className="mt-3 max-w-2xl font-display text-[1.8rem] leading-[1.3] font-bold text-navy sm:text-[2.5rem]">
               {property.name}
             </h1>
             <p className="mt-2.5 flex items-center gap-1.5 text-[13.5px] text-body">
               <MapPin className="h-3.5 w-3.5 text-champagne" />
-              {property.city}, {property.region}, {property.country}
+              {property.city}، {property.region}، {property.country}
             </p>
           </div>
 
           <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-3">
-            <p className="font-display text-[1.35rem] font-bold tracking-tight text-navy sm:text-[1.6rem]">
+            <p className="font-display text-[1.3rem] font-bold text-navy sm:text-[1.55rem]">
               {formatPrice(property.price)}
             </p>
             <button
@@ -110,7 +111,7 @@ export default function PropertyDetail() {
               }`}
             >
               <Heart className="h-3.5 w-3.5" filled={saved} />
-              {saved ? "Saved" : "Save"}
+              {saved ? "ذخیره شد" : "ذخیره"}
             </button>
           </div>
         </header>
@@ -130,7 +131,7 @@ export default function PropertyDetail() {
                   <p className="mt-2.5 font-display text-[13px] font-semibold text-navy sm:text-[15px]">
                     {spec.value}
                   </p>
-                  <p className="mt-0.5 text-[9.5px] tracking-[0.14em] text-navy/40 uppercase sm:text-[10.5px]">
+                  <p className="mt-0.5 text-[10px] text-navy/40 sm:text-[10.5px]">
                     {spec.label}
                   </p>
                 </div>
@@ -142,10 +143,10 @@ export default function PropertyDetail() {
                 id="overview-title"
                 className="font-display text-[1.25rem] font-semibold text-navy"
               >
-                Overview
+                معرفی
               </h2>
               {property.description.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="mt-4 text-[15px] leading-[1.85] text-body">
+                <p key={paragraph.slice(0, 24)} className="mt-4 text-[15px] leading-[1.95] text-body">
                   {paragraph}
                 </p>
               ))}
@@ -156,7 +157,7 @@ export default function PropertyDetail() {
                 id="features-title"
                 className="font-display text-[1.25rem] font-semibold text-navy"
               >
-                Key features
+                ویژگی‌های کلیدی
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {property.features.map((feature) => (
@@ -173,7 +174,7 @@ export default function PropertyDetail() {
                 id="amenities-title"
                 className="font-display text-[1.25rem] font-semibold text-navy"
               >
-                Amenities
+                امکانات
               </h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {property.amenities.map((amenity) => (
@@ -188,13 +189,13 @@ export default function PropertyDetail() {
             </section>
           </div>
 
-          <aside aria-label="Agent" className="lg:sticky lg:top-28 lg:self-start">
+          <aside aria-label="مشاور" className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-2xl border border-navy/10 bg-ivory p-5 sm:p-6">
-              <p className="label-xs">Your advisor</p>
+              <p className="label-xs">مشاور شما</p>
               <div className="mt-4 flex items-center gap-3.5">
                 <img
                   src={image(agent.photo, 240)}
-                  alt={`Portrait of ${agent.name}`}
+                  alt={`پرترهٔ ${agent.name}`}
                   loading="lazy"
                   decoding="async"
                   className="h-14 w-14 rounded-full object-cover"
@@ -223,14 +224,14 @@ export default function PropertyDetail() {
               </div>
 
               <Button onClick={() => setInquiry("contact")} className="mt-5 w-full">
-                Contact agent
+                تماس با مشاور
               </Button>
               <Button
                 onClick={() => setInquiry("viewing")}
                 variant="outline"
                 className="mt-2.5 w-full"
               >
-                Schedule a viewing
+                زمان‌بندی بازدید
               </Button>
               <p className="mt-3 text-center text-[11px] text-navy/40">{brand.hours}</p>
             </div>
@@ -242,19 +243,19 @@ export default function PropertyDetail() {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <Reveal className="flex items-end justify-between gap-4">
             <div>
-              <p className="label-xs">More to see</p>
+              <p className="label-xs">بیشتر ببینید</p>
               <h2
                 id="similar-title"
-                className="mt-3 font-display text-[1.6rem] font-bold tracking-[-0.02em] text-navy sm:text-[2rem]"
+                className="mt-3 font-display text-[1.5rem] font-bold text-navy sm:text-[1.9rem]"
               >
-                Similar properties
+                املاک مشابه
               </h2>
             </div>
             <Link
               to="/properties"
               className="shrink-0 text-[12px] font-medium text-navy/60 underline decoration-navy/20 underline-offset-4 transition-colors hover:text-navy"
             >
-              View all
+              دیدن همه
             </Link>
           </Reveal>
 
@@ -271,7 +272,7 @@ export default function PropertyDetail() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/10 bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[9.5px] tracking-[0.16em] text-navy/40 uppercase">Price</p>
+            <p className="text-[10px] text-navy/40">قیمت</p>
             <p className="font-display text-[15px] font-bold text-navy">
               {formatPrice(property.price)}
             </p>
@@ -281,7 +282,7 @@ export default function PropertyDetail() {
               type="button"
               onClick={() => toggle(property.slug, property.name)}
               aria-pressed={saved}
-              aria-label={saved ? "Remove from saved homes" : "Save this property"}
+              aria-label={saved ? "حذف از خانه‌های ذخیره‌شده" : "ذخیرهٔ این ملک"}
               className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
                 saved ? "border-navy bg-navy text-white" : "border-navy/15 text-navy"
               }`}
@@ -289,7 +290,7 @@ export default function PropertyDetail() {
               <Heart className="h-4 w-4" filled={saved} />
             </button>
             <Button onClick={() => setInquiry("contact")} size="md">
-              Contact agent
+              تماس با مشاور
             </Button>
           </div>
         </div>

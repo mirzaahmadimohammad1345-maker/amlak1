@@ -35,7 +35,7 @@ export function FavoritesProvider({ children }) {
   const toggle = useCallback((slug, name) => {
     setFavorites((current) => {
       const saved = current.includes(slug);
-      setMessage(saved ? `${name} removed from saved homes` : `${name} saved to your list`);
+      setMessage(saved ? `${name} از خانه‌های ذخیره‌شده حذف شد` : `${name} ذخیره شد`);
       return saved ? current.filter((item) => item !== slug) : [...current, slug];
     });
   }, []);

@@ -34,6 +34,15 @@ export function ArrowUpRight({ className = "h-4 w-4", ...props }) {
   );
 }
 
+export function ArrowUpLeft({ className = "h-4 w-4", ...props }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} {...props}>
+      <path d="M17 17 7 7" />
+      <path d="M16 7H7v9" />
+    </svg>
+  );
+}
+
 export function Phone({ className = "h-4 w-4", ...props }) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...base} {...props}>

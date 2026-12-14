@@ -27,14 +27,14 @@ export default function PropertyCard({
       <Link
         to={`/properties/${property.slug}`}
         className="block h-full rounded-xl focus-visible:outline-offset-4"
-        aria-label={`${property.name}, ${property.city}, ${property.region} — ${formatPrice(property.price)}`}
+        aria-label={`${property.name}، ${property.city}، ${property.region} — ${formatPrice(property.price)}`}
       >
         <div className="relative h-full w-full overflow-hidden rounded-xl">
           <img
             src={image(imageId, wide ? 1200 : 800)}
             srcSet={buildSrcSet(imageId, wide ? [800, 1200, 1600] : [480, 800, 1100])}
             sizes={sizeMap.card}
-            alt={`${property.name} in ${property.city}, ${property.region}`}
+            alt={`${property.name} در ${property.city}، ${property.region}`}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
             draggable={false}
@@ -58,7 +58,7 @@ export default function PropertyCard({
               >
                 <MapPin className="h-3 w-3 shrink-0" />
                 <span className="truncate">
-                  {property.city}, {property.region}
+                  {property.city}، {property.region}
                 </span>
               </p>
               <p
@@ -75,8 +75,12 @@ export default function PropertyCard({
         type="button"
         onClick={() => toggle(property.slug, property.name)}
         aria-pressed={saved}
-        aria-label={saved ? `Remove ${property.name} from saved homes` : `Save ${property.name}`}
-        className={`absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm transition-all duration-300 ${
+        aria-label={
+          saved
+            ? `حذف ${property.name} از خانه‌های ذخیره‌شده`
+            : `ذخیرهٔ ${property.name}`
+        }
+        className={`absolute top-3 end-3 z-10 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm transition-all duration-300 ${
           saved
             ? "bg-white text-navy"
             : "bg-navy/25 text-white hover:bg-white hover:text-navy"
@@ -86,7 +90,7 @@ export default function PropertyCard({
       </button>
 
       {variant === "grid" && (
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-navy/25 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-sm">
+        <span className="pointer-events-none absolute top-3 start-3 rounded-full bg-navy/25 px-2.5 py-1 text-[9.5px] font-semibold text-white backdrop-blur-sm">
           {property.type}
         </span>
       )}

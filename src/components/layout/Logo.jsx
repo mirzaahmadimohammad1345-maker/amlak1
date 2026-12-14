@@ -29,16 +29,12 @@ export default function Logo({ tone = "light", className = "", onClick }) {
       to="/"
       onClick={onClick}
       className={`group inline-flex items-center gap-3 ${className}`}
-      aria-label="Horizon Properties — home"
+      aria-label="املاک افق — خانه"
     >
       <Mark className="h-7 w-7 shrink-0 text-champagne transition-transform duration-500 group-hover:-translate-y-0.5" />
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[15px] font-bold tracking-[0.16em] ${text}`}>
-          HORIZON
-        </span>
-        <span className={`mt-1 text-[8.5px] font-medium tracking-[0.34em] ${sub}`}>
-          PROPERTIES
-        </span>
+        <span className={`font-display text-[17px] font-bold ${text}`}>افق</span>
+        <span className={`mt-1.5 text-[9px] font-medium ${sub}`}>املاک لوکس</span>
       </span>
     </Link>
   );

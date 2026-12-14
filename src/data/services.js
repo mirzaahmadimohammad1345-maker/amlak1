@@ -1,38 +1,38 @@
 export const services = [
   {
-    index: "01",
-    title: "Luxury Home Sales",
+    index: "۰۱",
+    title: "فروش خانه‌های لوکس",
     description:
-      "Discreet representation for buyers and sellers of architecturally significant residences, from private previews to closing.",
+      "نمایندگی محرمانه برای خریداران و فروشندگان اقامتگاه‌های شاخص معماری، از بازدیدهای خصوصی تا امضای قرارداد.",
   },
   {
-    index: "02",
-    title: "Property Investment",
+    index: "۰۲",
+    title: "سرمایه‌گذاری ملکی",
     description:
-      "Acquisition strategy built on yield, location trajectory and long-term capital growth across prime markets.",
+      "راهبرد خرید بر پایهٔ بازده، مسیر رشد موقعیت و رشد سرمایه در بلندمدت در بازارهای ممتاز.",
   },
   {
-    index: "03",
-    title: "Property Marketing",
+    index: "۰۳",
+    title: "بازاریابی ملکی",
     description:
-      "Cinematic photography, editorial storytelling and targeted campaigns that position a home precisely.",
+      "عکاسی سینمایی، روایت سرمقاله‌ای و کمپین‌های هدفمند که خانه را دقیق در جای خودش می‌نشانند.",
   },
   {
-    index: "04",
-    title: "Real Estate Advisory",
+    index: "۰۴",
+    title: "مشاورهٔ املاک",
     description:
-      "Portfolio reviews, market analysis and structuring advice from a senior advisory desk.",
+      "بازبینی سبد دارایی، تحلیل بازار و مشاورهٔ ساختاردهی از یک میز مشاورهٔ ارشد.",
   },
   {
-    index: "05",
-    title: "Property Valuation",
+    index: "۰۵",
+    title: "ارزش‌گذاری ملک",
     description:
-      "Evidence-led valuations for private owners, estates and investment vehicles, delivered with full documentation.",
+      "ارزش‌گذاری مبتنی بر شواهد برای مالکان خصوصی، املاک ارثی و نهادهای سرمایه‌گذاری، همراه با مستندات کامل.",
   },
   {
-    index: "06",
-    title: "Relocation Services",
+    index: "۰۶",
+    title: "خدمات جابه‌جایی",
     description:
-      "Neighbourhood orientation, school research and a concierge move for clients arriving from abroad.",
+      "آشنایی با محله، بررسی مدارس و جابه‌جایی کانسیرژمانند برای مشتریانی که از خارج می‌آیند.",
   },
 ];

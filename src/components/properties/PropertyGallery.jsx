@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Modal from "../ui/Modal";
 import { image, srcSet as buildSrcSet } from "../../lib/images";
+import { faDigits } from "../../lib/numbers";
 import { ArrowLeft, ArrowRight, Close } from "../ui/icons";
 
 export default function PropertyGallery({ gallery, name }) {
@@ -16,8 +17,8 @@ export default function PropertyGallery({ gallery, name }) {
   useEffect(() => {
     if (!lightbox) return;
     const onKeyDown = (event) => {
-      if (event.key === "ArrowRight") go(1);
-      if (event.key === "ArrowLeft") go(-1);
+      if (event.key === "ArrowRight") go(-1);
+      if (event.key === "ArrowLeft") go(1);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -31,7 +32,7 @@ export default function PropertyGallery({ gallery, name }) {
           src={image(gallery[index], 1800)}
           srcSet={buildSrcSet(gallery[index], [800, 1200, 1800])}
           sizes="(min-width: 1024px) 80vw, 100vw"
-          alt={`${name} — image ${index + 1} of ${total}`}
+          alt={`${name} — تصویر ${faDigits(index + 1)} از ${faDigits(total)}`}
           className="anim-fade aspect-[16/10] w-full object-cover sm:aspect-[16/9]"
           fetchPriority="high"
           decoding="async"
@@ -42,26 +43,26 @@ export default function PropertyGallery({ gallery, name }) {
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Previous image"
-          className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition-colors hover:bg-white"
+          aria-label="تصویر قبلی"
+          className="absolute top-1/2 start-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition-colors hover:bg-white"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" />
         </button>
         <button
           type="button"
           onClick={() => go(1)}
-          aria-label="Next image"
-          className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition-colors hover:bg-white"
+          aria-label="تصویر بعدی"
+          className="absolute top-1/2 end-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition-colors hover:bg-white"
         >
-          <ArrowRight className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
         </button>
 
         <button
           type="button"
           onClick={() => setLightbox(true)}
-          className="absolute right-3 bottom-3 rounded-lg bg-white/95 px-3.5 py-2 text-[11px] font-medium tracking-tight text-navy shadow-md transition-colors hover:bg-white"
+          className="absolute end-3 bottom-3 rounded-lg bg-white/95 px-3.5 py-2 text-[11px] font-medium text-navy shadow-md transition-colors hover:bg-white"
         >
-          View all {total} photos
+          مشاهدهٔ همهٔ {faDigits(total)} عکس
         </button>
       </div>
 
@@ -71,7 +72,7 @@ export default function PropertyGallery({ gallery, name }) {
             <button
               type="button"
               onClick={() => setIndex(thumbIndex)}
-              aria-label={`Show image ${thumbIndex + 1}`}
+              aria-label={`نمایش تصویر ${faDigits(thumbIndex + 1)}`}
               aria-current={thumbIndex === index}
               className={`block overflow-hidden rounded-lg transition-all duration-300 ${
                 thumbIndex === index
@@ -97,31 +98,31 @@ export default function PropertyGallery({ gallery, name }) {
         labelledBy="gallery-title"
         className="max-w-5xl"
       >
-        <h2 id="gallery-title" className="pr-10 font-display text-sm font-semibold text-navy">
-          {name} — {index + 1} / {total}
+        <h2 id="gallery-title" className="pe-10 font-display text-sm font-semibold text-navy">
+          {name} — {faDigits(index + 1)} / {faDigits(total)}
         </h2>
         <div className="relative mt-4">
           <img
             key={gallery[index]}
             src={image(gallery[index], 1800)}
-            alt={`${name} — image ${index + 1} of ${total}`}
+            alt={`${name} — تصویر ${faDigits(index + 1)} از ${faDigits(total)}`}
             className="anim-fade max-h-[64svh] w-full rounded-lg object-contain"
           />
           <button
             type="button"
             onClick={() => go(-1)}
-            aria-label="Previous image"
-            className="absolute top-1/2 left-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md hover:bg-white"
+            aria-label="تصویر قبلی"
+            className="absolute top-1/2 start-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md hover:bg-white"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => go(1)}
-            aria-label="Next image"
-            className="absolute top-1/2 right-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md hover:bg-white"
+            aria-label="تصویر بعدی"
+            className="absolute top-1/2 end-2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md hover:bg-white"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" />
           </button>
         </div>
         <div className="mt-4 flex items-center justify-between">
@@ -130,11 +131,9 @@ export default function PropertyGallery({ gallery, name }) {
             onClick={() => setLightbox(false)}
             className="inline-flex items-center gap-2 text-xs font-medium text-navy/60 transition-colors hover:text-navy"
           >
-            <Close className="h-3.5 w-3.5" /> Close viewer
+            <Close className="h-3.5 w-3.5" /> بستن نمایشگر
           </button>
-          <p className="text-[11px] tracking-[0.18em] text-navy/40 uppercase">
-            Use ← → to browse
-          </p>
+          <p className="text-[11px] text-navy/40">با ← → مرور کنید</p>
         </div>
       </Modal>
     </div>

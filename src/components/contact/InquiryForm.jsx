@@ -7,8 +7,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const fieldClass =
   "h-11 w-full rounded-lg border border-navy/15 bg-white px-3.5 text-sm text-ink transition-colors placeholder:text-navy/30 focus:border-navy focus:outline-none";
-const labelClass =
-  "mb-1.5 block text-[10.5px] font-semibold tracking-[0.18em] text-navy/50 uppercase";
+const labelClass = "mb-1.5 block text-[11px] font-semibold text-navy/50";
 
 /**
  * Enquiry form used inline on the contact page and inside the property dialogs.
@@ -41,9 +40,10 @@ export default function InquiryForm({
   function handleSubmit(event) {
     event.preventDefault();
     const next = {};
-    if (!values.name.trim()) next.name = "Please tell us your name.";
-    if (!emailPattern.test(values.email.trim())) next.email = "Please enter a valid email address.";
-    if (viewing && !values.date) next.date = "Choose a preferred date.";
+    if (!values.name.trim()) next.name = "لطفاً نام خود را بگویید.";
+    if (!emailPattern.test(values.email.trim()))
+      next.email = "لطفاً یک نشانی ایمیل معتبر وارد کنید.";
+    if (viewing && !values.date) next.date = "یک تاریخ دلخواه انتخاب کنید.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setSent(true);
@@ -56,18 +56,18 @@ export default function InquiryForm({
           <Check className="h-6 w-6" />
         </span>
         <h2 className="mt-5 font-display text-2xl font-semibold text-navy">
-          Thank you, {values.name.trim().split(" ")[0]}
+          ممنون، {values.name.trim().split(" ")[0]}
         </h2>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-body">
           {viewing
-            ? `Your viewing request for ${property?.name ?? "this property"} has been received. An advisor will confirm the time within one business day.`
-            : `An advisor will be in touch within one business day${
-                property ? ` about ${property.name}` : ""
+            ? `درخواست بازدید شما برای ${property?.name ?? "این ملک"} ثبت شد. یک مشاور تا یک روز کاری زمان را تأیید می‌کند.`
+            : `یک مشاور تا یک روز کاری با شما تماس می‌گیرد${
+                property ? ` درباره ${property.name}` : ""
               }.`}
         </p>
         {onDone && (
           <Button onClick={onDone} className="mt-6">
-            Close
+            بستن
           </Button>
         )}
       </div>
@@ -77,22 +77,22 @@ export default function InquiryForm({
   return (
     <form onSubmit={handleSubmit} noValidate className={className}>
       {property && (
-        <p className="mb-4 text-[12px] tracking-[0.02em] text-navy/50">
-          {property.name} · {property.city}, {property.region}
+        <p className="mb-4 text-[12px] text-navy/50">
+          {property.name} · {property.city}، {property.region}
         </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="inquiry-name">
-            Full name
+            نام و نام خانوادگی
           </label>
           <input
             id="inquiry-name"
             value={values.name}
             onChange={update("name")}
             className={fieldClass}
-            placeholder="Alex Bennett"
+            placeholder="علی رضایی"
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "inquiry-name-error" : undefined}
@@ -106,7 +106,7 @@ export default function InquiryForm({
 
         <div>
           <label className={labelClass} htmlFor="inquiry-email">
-            Email
+            ایمیل
           </label>
           <input
             id="inquiry-email"
@@ -128,7 +128,7 @@ export default function InquiryForm({
 
         <div>
           <label className={labelClass} htmlFor="inquiry-phone">
-            Phone <span className="font-normal normal-case">(optional)</span>
+            تلفن <span className="font-normal">(اختیاری)</span>
           </label>
           <input
             id="inquiry-phone"
@@ -144,7 +144,7 @@ export default function InquiryForm({
         {viewing && (
           <div className="sm:col-span-2">
             <label className={labelClass} htmlFor="inquiry-date">
-              Preferred date
+              تاریخ دلخواه
             </label>
             <input
               id="inquiry-date"
@@ -165,7 +165,7 @@ export default function InquiryForm({
 
         <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="inquiry-message">
-            Message
+            پیام
           </label>
           <textarea
             id="inquiry-message"
@@ -173,7 +173,7 @@ export default function InquiryForm({
             onChange={update("message")}
             rows={3}
             className="w-full rounded-lg border border-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-navy/30 focus:border-navy focus:outline-none"
-            placeholder="Anything we should know?"
+            placeholder="چیزی هست که باید بدانیم؟"
           />
         </div>
       </div>
@@ -181,16 +181,16 @@ export default function InquiryForm({
       <Button type="submit" size="lg" className="mt-6 w-full">
         {viewing ? (
           <>
-            <Calendar className="h-4 w-4" /> Request viewing
+            <Calendar className="h-4 w-4" /> درخواست بازدید
           </>
         ) : (
           <>
-            <Phone className="h-4 w-4" /> Send enquiry
+            <Phone className="h-4 w-4" /> ارسال پیام
           </>
         )}
       </Button>
       <p className="mt-3 text-center text-[11px] leading-relaxed text-navy/40">
-        We reply within one business day. Your details are never shared.
+        ظرف یک روز کاری پاسخ می‌دهیم. اطلاعات شما هرگز به اشتراک گذاشته نمی‌شود.
       </p>
     </form>
   );

@@ -54,8 +54,8 @@ export default function Modal({ open, onClose, labelledBy, children, className =
           type="button"
           data-dialog-close
           onClick={onClose}
-          aria-label="Close dialog"
-          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full text-navy/50 transition-colors hover:bg-ivory hover:text-navy"
+          aria-label="بستن پنجره"
+          className="absolute top-4 end-4 flex h-9 w-9 items-center justify-center rounded-full text-navy/50 transition-colors hover:bg-ivory hover:text-navy"
         >
           <Close className="h-4 w-4" />
         </button>

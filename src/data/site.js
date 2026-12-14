@@ -1,22 +1,22 @@
 export const brand = {
-  name: "Horizon Properties",
-  shortName: "Horizon",
-  phone: "(555) 246-7890",
+  name: "املاک افق",
+  shortName: "افق",
+  phone: "۰۵۱-۲۴۶۷۸۹۰",
   phoneHref: "tel:+15552467890",
   email: "hello@horizonproperties.com",
-  office: "128 Coastal Drive, Suite 400, Austin, TX 78701",
-  hours: "Mon–Sat, 9:00–18:00",
+  office: "خیابان ساحلی ۱۲۸، واحد ۴۰۰، آستین، تگزاس ۷۸۷۰۱",
+  hours: "دوشنبه تا شنبه، ۹:۰۰ تا ۱۸:۰۰",
   description:
-    "A boutique real estate house curating architectural homes, private residences and considered investments in prime locations.",
+    "خانه‌ای بوتیک در حوزهٔ املاک که خانه‌های معماری‌شده، اقامتگاه‌های خصوصی و سرمایه‌گذاری‌های سنجیده را در بهترین موقعیت‌ها گرد هم می‌آورد.",
 };
 
 export const navigation = [
-  { label: "Home", to: "/" },
-  { label: "Properties", to: "/properties" },
-  { label: "About Us", to: "/about" },
-  { label: "Services", to: "/services" },
-  { label: "Team", to: "/team" },
-  { label: "Contact", to: "/contact" },
+  { label: "خانه", to: "/" },
+  { label: "املاک", to: "/properties" },
+  { label: "درباره ما", to: "/about" },
+  { label: "خدمات", to: "/services" },
+  { label: "تیم", to: "/team" },
+  { label: "تماس", to: "/contact" },
 ];
 
 export const socials = [
@@ -26,31 +26,31 @@ export const socials = [
 ];
 
 export const stats = [
-  { value: "18", suffix: "yrs", label: "Of advisory experience" },
-  { value: "1,200", suffix: "+", label: "Homes placed with owners" },
-  { value: "$2.4", suffix: "B", label: "In transaction volume" },
-  { value: "98", suffix: "%", label: "Client satisfaction" },
+  { value: "۱۸", suffix: "سال", label: "تجربهٔ مشاوره" },
+  { value: "۱٬۲۰۰", suffix: "+", label: "خانه که به مالکش رساندیم" },
+  { value: "۲٫۴", suffix: "میلیارد دلار", label: "حجم معاملات" },
+  { value: "۹۸", suffix: "٪", label: "رضایت مشتریان" },
 ];
 
 export const reasons = [
   {
-    title: "Architectural vetting",
+    title: "بررسی معماری",
     description:
-      "Every residence is reviewed for design pedigree, build quality and long-term value before it enters the portfolio.",
+      "هر اقامتگاه پیش از ورود به مجموعه از نظر اصالت طراحی، کیفیت ساخت و ارزش بلندمدت بررسی می‌شود.",
   },
   {
-    title: "Private access",
+    title: "دسترسی خصوصی",
     description:
-      "Off-market homes are shared with our clients before they reach the open market, quietly and by invitation.",
+      "خانه‌های خارج از بازار پیش از عرضهٔ عمومی، آرام و با دعوت، با مشتریان ما به اشتراک گذاشته می‌شود.",
   },
   {
-    title: "One advisor, end to end",
+    title: "یک مشاور، تا آخر",
     description:
-      "The advisor who walks you through the home negotiates the offer and closes it. No hand-offs, no call centre.",
+      "همان مشاوری که خانه را به شما نشان می‌دهد، مذاکره را انجام می‌دهد و معامله را می‌بندد. بدون واسطه، بدون مرکز تماس.",
   },
   {
-    title: "Evidence-led advice",
+    title: "مشاورهٔ مبتنی بر داده",
     description:
-      "Comps, absorption and holding costs on the table before you commit — never a sales script.",
+      "پیش از تصمیم، ارقام مقایسه‌ای، نرخ جذب بازار و هزینه‌های نگهداری روی میز است — نه یک متن فروش.",
   },
 ];
